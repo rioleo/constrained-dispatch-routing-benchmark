@@ -1,0 +1,229 @@
+# Constrained Dispatch Routing Benchmark (v2) — Model & Runtime Configuration
+# All 10 models are accessible with no payment method or paid billing account.
+# Grouped into two reporting strata (not a comparative hypothesis test):
+#   - Stratum A (free_api / managed): Google AI Studio free tier
+#   - Stratum B (local / pinned weights): llama.cpp Metal on Apple M2 16GB
+# Provenance is strictly pinned: exact model IDs for managed APIs and exact
+# Hugging Face commit SHAs + GGUF filenames + SHA256 digests for local weights.
+
+benchmark:
+  name: constrained_dispatch_routing_benchmark_v2
+  version: "2.0.0"
+  seed: 20261230
+  default_temperature: 0.0
+  secondary_temperature: 0.7
+  primary_k: 1
+  local_server_host: "127.0.0.1"
+  local_server_port: 18082
+  llama_server_bin: "/opt/homebrew/bin/llama-server"
+  local_models_dir: "models"
+  local_cache_fallback_dirs:
+    - "../dispatch_prioritization_bench/models"
+  min_completion_rate_for_primary_tables: 0.90
+
+models:
+  # =========================================================================
+  # Stratum A — free_api / managed (Google AI Studio free tier)
+  # =========================================================================
+  - model_key: gemini-3.1-flash-lite
+    stratum: free_api
+    provider_or_runtime: google_ai_studio
+    exact_model_id: gemini-3.1-flash-lite
+    model_family: gemini
+    parameter_count_or_tier: flash_lite_tier
+    parameter_billions_numeric: null
+    quantization_or_precision: provider_managed
+    thinking_enabled: false
+    quota_tier: free_api
+    supports_logprobs: false
+    api_key_env: GEMINI_API_KEY
+    rpm_limit: 15
+    rpd_limit: 1000
+    max_output_tokens: 2048
+    request_timeout_s: 45
+
+  - model_key: gemini-3.5-flash-lite
+    stratum: free_api
+    provider_or_runtime: google_ai_studio
+    exact_model_id: gemini-3.5-flash-lite
+    model_family: gemini
+    parameter_count_or_tier: flash_lite_tier
+    parameter_billions_numeric: null
+    quantization_or_precision: provider_managed
+    thinking_enabled: false
+    quota_tier: free_api
+    supports_logprobs: false
+    api_key_env: GEMINI_API_KEY
+    rpm_limit: 15
+    rpd_limit: 1000
+    max_output_tokens: 2048
+    request_timeout_s: 45
+
+  - model_key: gemma-4-26b-a4b-it
+    stratum: free_api
+    provider_or_runtime: google_ai_studio
+    exact_model_id: gemma-4-26b-a4b-it
+    model_family: gemma
+    parameter_count_or_tier: 26B_A4B_MoE
+    parameter_billions_numeric: 26.0
+    quantization_or_precision: provider_managed
+    thinking_enabled: true
+    quota_tier: free_api
+    supports_logprobs: false
+    api_key_env: GEMINI_API_KEY
+    rpm_limit: 15
+    rpd_limit: 1000
+    max_output_tokens: 8192
+    request_timeout_s: 90
+
+  - model_key: gemma-4-31b-it
+    stratum: free_api
+    provider_or_runtime: google_ai_studio
+    exact_model_id: gemma-4-31b-it
+    model_family: gemma
+    parameter_count_or_tier: 31B_dense
+    parameter_billions_numeric: 31.0
+    quantization_or_precision: provider_managed
+    thinking_enabled: true
+    quota_tier: free_api
+    supports_logprobs: false
+    api_key_env: GEMINI_API_KEY
+    rpm_limit: 15
+    rpd_limit: 1000
+    max_output_tokens: 8192
+    request_timeout_s: 90
+
+  # =========================================================================
+  # Stratum B — local / pinned weights (llama.cpp Metal on Apple M2 16GB)
+  # =========================================================================
+  - model_key: phi-4-14b-q4km
+    stratum: local
+    provider_or_runtime: llama_cpp_metal
+    exact_model_id: "bartowski/phi-4-GGUF@19cd65f97c2f1712a81c506611d3f9c94b16a1e1:phi-4-Q4_K_M.gguf"
+    model_family: phi
+    parameter_count_or_tier: 14.7B
+    parameter_billions_numeric: 14.7
+    quantization_or_precision: Q4_K_M
+    thinking_enabled: false
+    quota_tier: local
+    supports_logprobs: true
+    hf_repo: bartowski/phi-4-GGUF
+    hf_revision: 19cd65f97c2f1712a81c506611d3f9c94b16a1e1
+    gguf_filename: phi-4-Q4_K_M.gguf
+    sha256: 009aba717c09d4a35890c7d35eb59d54e1dba884c7c526e7197d9c13ab5911d9
+    file_size_bytes: 9053114816
+    ctx_size: 4096
+    gpu_layers: 99
+    max_output_tokens: 768
+    request_timeout_s: 120
+
+  - model_key: gemma-3-12b-it-q4km
+    stratum: local
+    provider_or_runtime: llama_cpp_metal
+    exact_model_id: "unsloth/gemma-3-12b-it-GGUF@d15e4c7dc21dc55d56bf8549db57a71ad8a2a35d:gemma-3-12b-it-Q4_K_M.gguf"
+    model_family: gemma
+    parameter_count_or_tier: 12.2B
+    parameter_billions_numeric: 12.2
+    quantization_or_precision: Q4_K_M
+    thinking_enabled: false
+    quota_tier: local
+    supports_logprobs: true
+    hf_repo: unsloth/gemma-3-12b-it-GGUF
+    hf_revision: d15e4c7dc21dc55d56bf8549db57a71ad8a2a35d
+    gguf_filename: gemma-3-12b-it-Q4_K_M.gguf
+    sha256: 15b8fd9d8672cd4240c178c217ca781409291f34e353d2e913b29c7602ceb3ff
+    file_size_bytes: 7300778336
+    ctx_size: 4096
+    gpu_layers: 99
+    max_output_tokens: 768
+    request_timeout_s: 120
+
+  - model_key: qwen3-8b-q4km
+    stratum: local
+    provider_or_runtime: llama_cpp_metal
+    exact_model_id: "unsloth/Qwen3-8B-GGUF@a6adef130ffb23ddaf1a62fec9dced968c9bc482:Qwen3-8B-Q4_K_M.gguf"
+    model_family: qwen
+    parameter_count_or_tier: 8.2B
+    parameter_billions_numeric: 8.2
+    quantization_or_precision: Q4_K_M
+    thinking_enabled: false
+    quota_tier: local
+    supports_logprobs: true
+    llama_server_extra_args:
+      - "--reasoning"
+      - "off"
+    hf_repo: unsloth/Qwen3-8B-GGUF
+    hf_revision: a6adef130ffb23ddaf1a62fec9dced968c9bc482
+    gguf_filename: Qwen3-8B-Q4_K_M.gguf
+    sha256: 120307ba529eb2439d6c430d94104dabd578497bc7bfe7e322b5d9933b449bd4
+    file_size_bytes: 5027784512
+    ctx_size: 4096
+    gpu_layers: 99
+    max_output_tokens: 768
+    request_timeout_s: 120
+
+  - model_key: gemma-4-e4b-it-q4km
+    stratum: local
+    provider_or_runtime: llama_cpp_metal
+    exact_model_id: "unsloth/gemma-4-E4B-it-GGUF@bfc15c382204943c3a8fff0c750b94ae2364d7a3:gemma-4-E4B-it-Q4_K_M.gguf"
+    model_family: gemma
+    parameter_count_or_tier: 8.0B_E4B
+    parameter_billions_numeric: 8.0
+    quantization_or_precision: Q4_K_M
+    thinking_enabled: false
+    quota_tier: local
+    supports_logprobs: true
+    llama_server_extra_args:
+      - "--reasoning"
+      - "off"
+    hf_repo: unsloth/gemma-4-E4B-it-GGUF
+    hf_revision: bfc15c382204943c3a8fff0c750b94ae2364d7a3
+    gguf_filename: gemma-4-E4B-it-Q4_K_M.gguf
+    sha256: 85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87
+    file_size_bytes: 4977171584
+    ctx_size: 4096
+    gpu_layers: 99
+    max_output_tokens: 768
+    request_timeout_s: 120
+
+  - model_key: llama-3.1-8b-instruct-q4km
+    stratum: local
+    provider_or_runtime: llama_cpp_metal
+    exact_model_id: "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF@bf5b95e96dac0462e2a09145ec66cae9a3f12067:Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf"
+    model_family: llama
+    parameter_count_or_tier: 8.0B
+    parameter_billions_numeric: 8.0
+    quantization_or_precision: Q4_K_M
+    thinking_enabled: false
+    quota_tier: local
+    supports_logprobs: true
+    hf_repo: bartowski/Meta-Llama-3.1-8B-Instruct-GGUF
+    hf_revision: bf5b95e96dac0462e2a09145ec66cae9a3f12067
+    gguf_filename: Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf
+    sha256: 7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c
+    file_size_bytes: 4920739232
+    ctx_size: 4096
+    gpu_layers: 99
+    max_output_tokens: 768
+    request_timeout_s: 120
+
+  - model_key: gemma-3-4b-it-q4km
+    stratum: local
+    provider_or_runtime: llama_cpp_metal
+    exact_model_id: "unsloth/gemma-3-4b-it-GGUF@5a3566e716d80f709ed7b79817eaf7733d2a1fce:gemma-3-4b-it-Q4_K_M.gguf"
+    model_family: gemma
+    parameter_count_or_tier: 4.3B
+    parameter_billions_numeric: 4.3
+    quantization_or_precision: Q4_K_M
+    thinking_enabled: false
+    quota_tier: local
+    supports_logprobs: true
+    hf_repo: unsloth/gemma-3-4b-it-GGUF
+    hf_revision: 5a3566e716d80f709ed7b79817eaf7733d2a1fce
+    gguf_filename: gemma-3-4b-it-Q4_K_M.gguf
+    sha256: 04a43a22e8d2003deda5acc262f68ec1005fa76c735a9962a8c77042a74a7d19
+    file_size_bytes: 2489894016
+    ctx_size: 4096
+    gpu_layers: 99
+    max_output_tokens: 768
+    request_timeout_s: 120

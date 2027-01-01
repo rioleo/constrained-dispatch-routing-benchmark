@@ -1,0 +1,73 @@
+{
+  "gemini-3.1-flash-lite": {
+    "requests_made": 468,
+    "remaining_quota": 532,
+    "next_eligible_utc": "2026-12-31T00:05:00Z",
+    "rpd_exhausted": true,
+    "last_status": "ok",
+    "last_error": "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-l"
+  },
+  "gemma-3-4b-it-q4km": {
+    "requests_made": 468,
+    "remaining_quota": null,
+    "next_eligible_utc": null,
+    "rpd_exhausted": false,
+    "last_status": "ok"
+  },
+  "gemma-4-26b-a4b-it": {
+    "requests_made": 254,
+    "remaining_quota": 746,
+    "next_eligible_utc": null,
+    "rpd_exhausted": false,
+    "last_status": "ok"
+  },
+  "phi-4-14b-q4km": {
+    "requests_made": 468,
+    "remaining_quota": null,
+    "next_eligible_utc": null,
+    "rpd_exhausted": false,
+    "last_status": "ok"
+  },
+  "gemini-3.5-flash-lite": {
+    "requests_made": 468,
+    "remaining_quota": 532,
+    "next_eligible_utc": null,
+    "rpd_exhausted": false,
+    "last_status": "ok"
+  },
+  "gemma-3-12b-it-q4km": {
+    "requests_made": 468,
+    "remaining_quota": null,
+    "next_eligible_utc": null,
+    "rpd_exhausted": false,
+    "last_status": "ok"
+  },
+  "gemma-4-31b-it": {
+    "requests_made": 242,
+    "remaining_quota": 758,
+    "next_eligible_utc": null,
+    "rpd_exhausted": false,
+    "last_status": "ok"
+  },
+  "qwen3-8b-q4km": {
+    "requests_made": 468,
+    "remaining_quota": null,
+    "next_eligible_utc": null,
+    "rpd_exhausted": false,
+    "last_status": "ok"
+  },
+  "gemma-4-e4b-it-q4km": {
+    "requests_made": 468,
+    "remaining_quota": null,
+    "next_eligible_utc": null,
+    "rpd_exhausted": false,
+    "last_status": "ok"
+  },
+  "llama-3.1-8b-instruct-q4km": {
+    "requests_made": 468,
+    "remaining_quota": null,
+    "next_eligible_utc": null,
+    "rpd_exhausted": false,
+    "last_status": "ok"
+  }
+}

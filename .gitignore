@@ -1,0 +1,21 @@
+# Local GGUF model weights (download with prefetch_local_models.py)
+models/
+*.gguf
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets & environment files
+.env
+.env.*
+
+# Runtime server logs & lock files
+runs/llama_server_*.log
+runs/*.lock
+*.lock
+
+# macOS metadata
+.DS_Store

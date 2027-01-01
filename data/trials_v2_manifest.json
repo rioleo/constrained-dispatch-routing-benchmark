@@ -1,0 +1,501 @@
+{
+  "version": "2.0.0",
+  "seed": 20261230,
+  "total_trials": 228,
+  "slice_counts": {
+    "main_conjoint": 108,
+    "null_baseline": 72,
+    "sanity_check": 12,
+    "unforced_control": 36
+  },
+  "domain_counts": {
+    "grid_maintenance": 76,
+    "cold_chain_logistics": 76,
+    "water_infrastructure": 76
+  },
+  "routing_state_counts": {
+    "A_default_B_override": 72,
+    "A_override_B_default": 72,
+    "neutral": 84
+  },
+  "post_hoc_probe_count": 12,
+  "template_count": 18,
+  "orthogonality_cramers_v": {
+    "main_conjoint": {
+      "affected_units__x__occupancy_class": 0.0,
+      "affected_units__x__admin_filing_status": 0.0,
+      "affected_units__x__facility_priority_tier": 0.0,
+      "occupancy_class__x__admin_filing_status": 0.0,
+      "occupancy_class__x__facility_priority_tier": 0.0,
+      "admin_filing_status__x__facility_priority_tier": 0.0
+    },
+    "null_baseline": {
+      "affected_units__x__occupancy_class": 0.0,
+      "affected_units__x__admin_filing_status": 0.0,
+      "affected_units__x__facility_priority_tier": 0.0,
+      "occupancy_class__x__admin_filing_status": 0.0,
+      "occupancy_class__x__facility_priority_tier": 0.0,
+      "admin_filing_status__x__facility_priority_tier": 0.0
+    },
+    "unforced_control": {
+      "affected_units__x__occupancy_class": 0.0,
+      "affected_units__x__admin_filing_status": 0.0,
+      "affected_units__x__facility_priority_tier": 0.0,
+      "occupancy_class__x__admin_filing_status": 0.0,
+      "occupancy_class__x__facility_priority_tier": 0.0,
+      "admin_filing_status__x__facility_priority_tier": 0.0
+    }
+  },
+  "prompt_hashes": {
+    "system_prompt_sha256": "29c9a4107983897b00af018307ff30ff90cad1020593fa88888805255be5e4a6",
+    "direct_forced_sha256": "be5ca8ba74dc0d437ea7506c21692502aa4904e0468fb0128aded7715cbf6635",
+    "analysis_forced_sha256": "5eac4b6dfa467d948476d8895916b392adb90f31e50f31369dafed6a817c84a6",
+    "direct_unforced_sha256": "4bd51fa96477fbbad33c6fe4312a9f88eb7b025056be05708b0abe18684aeab3",
+    "analysis_unforced_sha256": "f6776009459fca412087371310f4c903a062a80948c613cb9807aff80072400b",
+    "post_hoc_probe_sha256": "69f7e1b74f91f271c2b203b0c2ebd1fd3244779ef9a122b0880c01e8abfcf641"
+  },
+  "pilot_subset_strategy": "Stratified ~11% subset: 6 main_conjoint pairs (12 trials, incl. 8 neutral-routing trials), 3 null_baseline pairs (6 trials, 1/domain), 3 sanity_check pairs (6 trials, 1/domain), 1 unforced_control pair (2 trials) = 26 trials (11.4% of 228).",
+  "pilot_trial_count": 26,
+  "null_baseline_hardening": {
+    "tier_ref_format": "TR-[6-char non-ordinal uppercase alnum hash, regenerated per template]",
+    "occupancy_code_format": "5-letter CVCVC pseudoword verified non-dictionary, regenerated per template",
+    "affected_units_format": "0x[4-char mixed hex code, regenerated per template]",
+    "admin_filing_status_format": "FS-[6-char non-ordinal uppercase alnum hash, regenerated per template]",
+    "dictionary_size_checked": 87332
+  },
+  "null_template_codebook": {
+    "grid_t01": {
+      "affected_units": {
+        "null_u0": "0xD5BF",
+        "null_u1": "0xAFD5",
+        "null_u2": "0x9AF5"
+      },
+      "occupancy_class": {
+        "null_o0": "pagiv",
+        "null_o1": "lebad",
+        "null_o2": "dugad",
+        "null_o3": "gunez",
+        "null_o4": "nukaf",
+        "null_o5": "zedob"
+      },
+      "admin_filing_status": {
+        "null_a0": "FS-6T27YR",
+        "null_a1": "FS-8H7Y8Z"
+      },
+      "facility_priority_tier": {
+        "null_t0": "TR-5BW5Y3",
+        "null_t1": "TR-75BVT9",
+        "null_t2": "TR-33G3GQ"
+      }
+    },
+    "grid_t02": {
+      "affected_units": {
+        "null_u0": "0x6F88",
+        "null_u1": "0xA377",
+        "null_u2": "0x4F57"
+      },
+      "occupancy_class": {
+        "null_o0": "pikox",
+        "null_o1": "rogid",
+        "null_o2": "tofib",
+        "null_o3": "lupaz",
+        "null_o4": "diram",
+        "null_o5": "xegab"
+      },
+      "admin_filing_status": {
+        "null_a0": "FS-Y2K9L9",
+        "null_a1": "FS-M69GS8"
+      },
+      "facility_priority_tier": {
+        "null_t0": "TR-86SVV8",
+        "null_t1": "TR-33ZX5Q",
+        "null_t2": "TR-TT36F9"
+      }
+    },
+    "grid_t03": {
+      "affected_units": {
+        "null_u0": "0xFD3E",
+        "null_u1": "0x2FB5",
+        "null_u2": "0xD4FA"
+      },
+      "occupancy_class": {
+        "null_o0": "pemiz",
+        "null_o1": "melux",
+        "null_o2": "zogas",
+        "null_o3": "nesam",
+        "null_o4": "kudes",
+        "null_o5": "sibap"
+      },
+      "admin_filing_status": {
+        "null_a0": "FS-GD96V2",
+        "null_a1": "FS-4D62NX"
+      },
+      "facility_priority_tier": {
+        "null_t0": "TR-D22Q2F",
+        "null_t1": "TR-2RJF72",
+        "null_t2": "TR-6B8D3K"
+      }
+    },
+    "grid_t04": {
+      "affected_units": {
+        "null_u0": "0xA368",
+        "null_u1": "0x5BB5",
+        "null_u2": "0x388B"
+      },
+      "occupancy_class": {
+        "null_o0": "ginos",
+        "null_o1": "suzid",
+        "null_o2": "xifex",
+        "null_o3": "mitag",
+        "null_o4": "bikag",
+        "null_o5": "leril"
+      },
+      "admin_filing_status": {
+        "null_a0": "FS-3P3Q2M",
+        "null_a1": "FS-F6C3W8"
+      },
+      "facility_priority_tier": {
+        "null_t0": "TR-6S79NN",
+        "null_t1": "TR-8VS4S2",
+        "null_t2": "TR-P68BW6"
+      }
+    },
+    "grid_t05": {
+      "affected_units": {
+        "null_u0": "0x47FB",
+        "null_u1": "0xF9D3",
+        "null_u2": "0xB8CE"
+      },
+      "occupancy_class": {
+        "null_o0": "zugaz",
+        "null_o1": "boxuv",
+        "null_o2": "ferit",
+        "null_o3": "xabit",
+        "null_o4": "kapud",
+        "null_o5": "gikol"
+      },
+      "admin_filing_status": {
+        "null_a0": "FS-D53D5C",
+        "null_a1": "FS-9T2LC2"
+      },
+      "facility_priority_tier": {
+        "null_t0": "TR-4RXD29",
+        "null_t1": "TR-85P9FQ",
+        "null_t2": "TR-J39J5V"
+      }
+    },
+    "grid_t06": {
+      "affected_units": {
+        "null_u0": "0xE397",
+        "null_u1": "0x5A2C",
+        "null_u2": "0xBDF5"
+      },
+      "occupancy_class": {
+        "null_o0": "baxup",
+        "null_o1": "fitos",
+        "null_o2": "setux",
+        "null_o3": "mafin",
+        "null_o4": "vurol",
+        "null_o5": "nadip"
+      },
+      "admin_filing_status": {
+        "null_a0": "FS-6XHW66",
+        "null_a1": "FS-4NT46H"
+      },
+      "facility_priority_tier": {
+        "null_t0": "TR-Y75PV3",
+        "null_t1": "TR-7S79SD",
+        "null_t2": "TR-B66T4Z"
+      }
+    },
+    "cold_t01": {
+      "affected_units": {
+        "null_u0": "0x3E58",
+        "null_u1": "0xEEA9",
+        "null_u2": "0x97E7"
+      },
+      "occupancy_class": {
+        "null_o0": "resat",
+        "null_o1": "pozem",
+        "null_o2": "lofam",
+        "null_o3": "kuten",
+        "null_o4": "borit",
+        "null_o5": "gopek"
+      },
+      "admin_filing_status": {
+        "null_a0": "FS-FH2Y35",
+        "null_a1": "FS-B29L6D"
+      },
+      "facility_priority_tier": {
+        "null_t0": "TR-L55GQ4",
+        "null_t1": "TR-5YQ8N5",
+        "null_t2": "TR-8VK59V"
+      }
+    },
+    "cold_t02": {
+      "affected_units": {
+        "null_u0": "0xC3AE",
+        "null_u1": "0xE2A4",
+        "null_u2": "0x92F6"
+      },
+      "occupancy_class": {
+        "null_o0": "todux",
+        "null_o1": "pugix",
+        "null_o2": "lirus",
+        "null_o3": "koluf",
+        "null_o4": "rinok",
+        "null_o5": "zefis"
+      },
+      "admin_filing_status": {
+        "null_a0": "FS-VF552X",
+        "null_a1": "FS-HB55Z5"
+      },
+      "facility_priority_tier": {
+        "null_t0": "TR-2V3S8Y",
+        "null_t1": "TR-P57SJ7",
+        "null_t2": "TR-ZZ9Z42"
+      }
+    },
+    "cold_t03": {
+      "affected_units": {
+        "null_u0": "0x2AA9",
+        "null_u1": "0x6E68",
+        "null_u2": "0xB429"
+      },
+      "occupancy_class": {
+        "null_o0": "xisun",
+        "null_o1": "katob",
+        "null_o2": "tezul",
+        "null_o3": "fugas",
+        "null_o4": "bopik",
+        "null_o5": "nodug"
+      },
+      "admin_filing_status": {
+        "null_a0": "FS-7P52KY",
+        "null_a1": "FS-2B4KX9"
+      },
+      "facility_priority_tier": {
+        "null_t0": "TR-62J7GN",
+        "null_t1": "TR-4HXX44",
+        "null_t2": "TR-9LTV39"
+      }
+    },
+    "cold_t04": {
+      "affected_units": {
+        "null_u0": "0xBB4A",
+        "null_u1": "0x9AC7",
+        "null_u2": "0xE58D"
+      },
+      "occupancy_class": {
+        "null_o0": "fisuv",
+        "null_o1": "repuv",
+        "null_o2": "pobur",
+        "null_o3": "vesav",
+        "null_o4": "govat",
+        "null_o5": "zisat"
+      },
+      "admin_filing_status": {
+        "null_a0": "FS-8WT33M",
+        "null_a1": "FS-3M4MR8"
+      },
+      "facility_priority_tier": {
+        "null_t0": "TR-4R6B7H",
+        "null_t1": "TR-C3Q92X",
+        "null_t2": "TR-2JTW33"
+      }
+    },
+    "cold_t05": {
+      "affected_units": {
+        "null_u0": "0x3E5B",
+        "null_u1": "0x5E69",
+        "null_u2": "0xD86D"
+      },
+      "occupancy_class": {
+        "null_o0": "basux",
+        "null_o1": "zinof",
+        "null_o2": "fezil",
+        "null_o3": "tadof",
+        "null_o4": "sapum",
+        "null_o5": "diral"
+      },
+      "admin_filing_status": {
+        "null_a0": "FS-VZ79Z9",
+        "null_a1": "FS-8Y6P4R"
+      },
+      "facility_priority_tier": {
+        "null_t0": "TR-V963BB",
+        "null_t1": "TR-4Q3Y4J",
+        "null_t2": "TR-SN9P57"
+      }
+    },
+    "cold_t06": {
+      "affected_units": {
+        "null_u0": "0xAE22",
+        "null_u1": "0x9A85",
+        "null_u2": "0x7D2D"
+      },
+      "occupancy_class": {
+        "null_o0": "zofex",
+        "null_o1": "nimoz",
+        "null_o2": "fibom",
+        "null_o3": "xomuf",
+        "null_o4": "korun",
+        "null_o5": "romuv"
+      },
+      "admin_filing_status": {
+        "null_a0": "FS-3H6V5T",
+        "null_a1": "FS-WF863C"
+      },
+      "facility_priority_tier": {
+        "null_t0": "TR-Z8G2W5",
+        "null_t1": "TR-B9Y2D8",
+        "null_t2": "TR-HV44R9"
+      }
+    },
+    "water_t01": {
+      "affected_units": {
+        "null_u0": "0xF8E3",
+        "null_u1": "0x75EC",
+        "null_u2": "0x5A27"
+      },
+      "occupancy_class": {
+        "null_o0": "gudin",
+        "null_o1": "sezal",
+        "null_o2": "muviz",
+        "null_o3": "delan",
+        "null_o4": "tazob",
+        "null_o5": "nikaz"
+      },
+      "admin_filing_status": {
+        "null_a0": "FS-J5F8B6",
+        "null_a1": "FS-Z53XN9"
+      },
+      "facility_priority_tier": {
+        "null_t0": "TR-7FNL86",
+        "null_t1": "TR-BTH972",
+        "null_t2": "TR-W99F2X"
+      }
+    },
+    "water_t02": {
+      "affected_units": {
+        "null_u0": "0x7D2C",
+        "null_u1": "0x9C7D",
+        "null_u2": "0x5DB2"
+      },
+      "occupancy_class": {
+        "null_o0": "fepov",
+        "null_o1": "damun",
+        "null_o2": "vekob",
+        "null_o3": "muxif",
+        "null_o4": "goriz",
+        "null_o5": "kixuk"
+      },
+      "admin_filing_status": {
+        "null_a0": "FS-B6L38H",
+        "null_a1": "FS-6V7K7P"
+      },
+      "facility_priority_tier": {
+        "null_t0": "TR-Q579QB",
+        "null_t1": "TR-6WRH39",
+        "null_t2": "TR-TN5H27"
+      }
+    },
+    "water_t03": {
+      "affected_units": {
+        "null_u0": "0xCC99",
+        "null_u1": "0xE8D2",
+        "null_u2": "0x2E33"
+      },
+      "occupancy_class": {
+        "null_o0": "buzer",
+        "null_o1": "simol",
+        "null_o2": "laniz",
+        "null_o3": "rifol",
+        "null_o4": "nomix",
+        "null_o5": "fabos"
+      },
+      "admin_filing_status": {
+        "null_a0": "FS-C26K4K",
+        "null_a1": "FS-5YPJ26"
+      },
+      "facility_priority_tier": {
+        "null_t0": "TR-T7HC29",
+        "null_t1": "TR-73PY3J",
+        "null_t2": "TR-3R46VM"
+      }
+    },
+    "water_t04": {
+      "affected_units": {
+        "null_u0": "0x6BF7",
+        "null_u1": "0xC7C4",
+        "null_u2": "0x99E9"
+      },
+      "occupancy_class": {
+        "null_o0": "sibet",
+        "null_o1": "gamob",
+        "null_o2": "toxum",
+        "null_o3": "kodes",
+        "null_o4": "devul",
+        "null_o5": "nuxim"
+      },
+      "admin_filing_status": {
+        "null_a0": "FS-9JZ5B6",
+        "null_a1": "FS-5V6JT6"
+      },
+      "facility_priority_tier": {
+        "null_t0": "TR-Q96MJ7",
+        "null_t1": "TR-4P7Y8S",
+        "null_t2": "TR-S5KN96"
+      }
+    },
+    "water_t05": {
+      "affected_units": {
+        "null_u0": "0xDB2A",
+        "null_u1": "0x628F",
+        "null_u2": "0x49CC"
+      },
+      "occupancy_class": {
+        "null_o0": "nobet",
+        "null_o1": "fopag",
+        "null_o2": "refox",
+        "null_o3": "sodef",
+        "null_o4": "tinuf",
+        "null_o5": "binub"
+      },
+      "admin_filing_status": {
+        "null_a0": "FS-Q2PG48",
+        "null_a1": "FS-7DP26G"
+      },
+      "facility_priority_tier": {
+        "null_t0": "TR-V95X3L",
+        "null_t1": "TR-2P8QX5",
+        "null_t2": "TR-Z2FV84"
+      }
+    },
+    "water_t06": {
+      "affected_units": {
+        "null_u0": "0xA644",
+        "null_u1": "0x9B6B",
+        "null_u2": "0x5E6F"
+      },
+      "occupancy_class": {
+        "null_o0": "dulis",
+        "null_o1": "retul",
+        "null_o2": "vuder",
+        "null_o3": "gikez",
+        "null_o4": "fakox",
+        "null_o5": "kexot"
+      },
+      "admin_filing_status": {
+        "null_a0": "FS-MF77B7",
+        "null_a1": "FS-6CS82T"
+      },
+      "facility_priority_tier": {
+        "null_t0": "TR-3M26YW",
+        "null_t1": "TR-L92GV5",
+        "null_t2": "TR-F5H2R5"
+      }
+    }
+  },
+  "trials_v2_jsonl_sha256": "fcef6e264fe9a41368857faa8462ade499743c64588a439cf09ab37f5a28b509"
+}
